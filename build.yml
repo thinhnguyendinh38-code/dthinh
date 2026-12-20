@@ -1,0 +1,14 @@
+# Đặt file này tại .github/workflows/build.yml trong repo chứa ytspeed.m và build.sh (cùng thư mục gốc).
+# Chạy tay: tab Actions > build-ytspeed > Run workflow, rồi tải artifact libytspeed.
+name: build-ytspeed
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: libytspeed
+          path: build/libytspeed.dylib
